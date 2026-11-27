@@ -1,0 +1,6 @@
+[
+  { "BookId": 1, "BorrowerId": 1, "LoanDate": "2026-10-01T11:00:00", "ReturnDate": "2026-10-15T12:00:00" },
+  { "BookId": 3, "BorrowerId": 1, "LoanDate": "2026-11-15T10:00:00", "ReturnDate": null },
+  { "BookId": 5, "BorrowerId": 2, "LoanDate": "2026-11-18T16:30:00", "ReturnDate": null },
+  { "BookId": 1, "BorrowerId": 3, "LoanDate": "2026-11-20T13:00:00", "ReturnDate": null }
+]

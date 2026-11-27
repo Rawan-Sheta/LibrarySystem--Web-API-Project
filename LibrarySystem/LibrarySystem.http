@@ -1,0 +1,52 @@
+@HostAddress = https://localhost:7289
+
+### 1) Register
+POST {{HostAddress}}/api/Account/register
+Content-Type: application/json
+
+{ "fullName": "Test User", "email": "test@example.com", "password": "Pa$$w0rd" }
+
+### 2) Login (copy "value.token" into @Token below)
+POST {{HostAddress}}/api/Account/login
+Content-Type: application/json
+
+{ "email": "test@example.com", "password": "Pa$$w0rd" }
+
+###
+@Token = paste-token-here
+
+### Authors (with their books)
+GET {{HostAddress}}/api/Authors
+
+###
+GET {{HostAddress}}/api/Authors/2
+
+### Books (search + filter by author)
+GET {{HostAddress}}/api/Books?searchTerm=Clean&authorId=2
+
+###
+POST {{HostAddress}}/api/Books
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{ "title": "The Pragmatic Programmer", "isbn": "9780135957059", "authorId": 3 }
+
+### Borrowers (with their loans)
+GET {{HostAddress}}/api/Borrowers/1
+
+### Borrow a book
+POST {{HostAddress}}/api/Loans/borrow
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{ "bookId": 4, "borrowerId": 2 }
+
+### Return a book
+PUT {{HostAddress}}/api/Loans/return
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{ "bookId": 4, "borrowerId": 2 }
+
+### Active loans only
+GET {{HostAddress}}/api/Loans?activeOnly=true
